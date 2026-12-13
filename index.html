@@ -193,14 +193,14 @@ const L=[
  ['folder_exhibit','학교 작품 / 전시',370,287,80,'r','f:school'],
  ['folder_personal','개인 프로젝트',370,374,80,'r','f:personal'],
  ['folder_bootcamp','부트캠프 프로젝트',370,460,80,'r','f:bootcamp'],
- ['trash','휴지통',370,544,80,'r','trash'],
+ ['trash','휴지통',370,544,80,'r','link'],
  ['plan_1','가상 기획 01',503,621,54,'t','p:plan:0'],
  ['plan_2','가상 기획 02',585,621,54,'t','p:plan:1'],
  ['plan_3','가상 기획 03',665,621,54,'t','p:plan:2'],
  ['plan_4','가상 기획 04',743,621,54,'t','p:plan:3'],
  ['mail','CV / 연락처',822,621,54,'t','link']
 ];
-const LINK={mail:'https://hxaxn.github.io/mp3.txt/'};
+const LINK={mail:'https://hxaxn.github.io/mp3.txt/',trash:'https://hxaxn.github.io/book.png/'};
 const box=document.getElementById('icons'), tip=document.getElementById('tip');
 box.innerHTML=L.map(([id,lab,x,y,s])=>{
   const tag=LINK[id]?'a':'button', href=LINK[id]?` href="${LINK[id]}"`:'';
