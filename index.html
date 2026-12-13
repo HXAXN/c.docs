@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>★C:\내 문서 포트폴리오★</title>
+<meta name="claude:search" content="C:\내 문서 포트폴리오. 연두색 반투명 노트북 사진 위에 픽셀 아이콘을 얹은 포트폴리오 메인 화면 시험 페이지. 화면 속 폴더를 누르면 노트북 안에 탐색기 창이 열리고, 파일이나 말풍선 아이콘을 누르면 노트북 밖으로 윈도우 XP 시절 인터넷 브라우저 모양의 블로그 창이 뜬다. 휴지통을 누르면 흔들린다. 레트로 데스크톱, 포트폴리오.">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@2.40.3/dist/galmuri.css">
+<style>
+@font-face{font-family:"InsoSaemmulSub";src:url("assets/DOSSaemmul-main.woff2") format("woff2");font-display:swap}
+:root{color-scheme:light;--bg:#ffffff;--ink:#3c5e0c;--lime:#d8f0a0;--pale:#f3ffd6;--mid:#b7dd6a;--px:"InsoSaemmulSub","Galmuri11",monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:22px;padding:24px 12px 32px;overflow-x:clip;-webkit-tap-highlight-color:transparent}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#wrap{position:relative}
+#stage{position:absolute;left:0;top:0;width:1312px;height:1199px;transform-origin:0 0;user-select:none;-webkit-user-select:none}
+#stage img{position:absolute;display:block;pointer-events:none;-webkit-user-drag:none}
+.ic{position:absolute;display:block;padding:0;border:0;background:transparent;cursor:pointer;border-radius:6px;outline:none}
+.ic svg{display:block;width:100%;height:100%}
+.ic path,.fi path{fill:var(--ink);stroke:var(--ink);stroke-width:.4;stroke-linejoin:miter}
+.ic:hover,.ic:focus-visible{background:rgba(60,94,12,.14);box-shadow:0 0 0 3px rgba(60,94,12,.14)}
+.ic.sel{background:rgba(60,94,12,.3);box-shadow:0 0 0 3px rgba(60,94,12,.3)}
+.ic.wob svg{animation:wob .7s ease-in-out;transform-origin:50% 90%}
+@keyframes wob{0%,100%{transform:rotate(0)}15%{transform:rotate(-14deg)}30%{transform:rotate(11deg)}45%{transform:rotate(-8deg)}60%{transform:rotate(5deg)}75%{transform:rotate(-2deg)}}
+.dec{position:absolute;pointer-events:none}
+.dec path{fill:var(--ink);stroke:var(--ink);stroke-width:.4}
+#tip{position:absolute;padding:6px 12px;background:var(--lime);border:3px solid var(--ink);color:var(--ink);font:26px/1.2 var(--px);white-space:nowrap;pointer-events:none;opacity:0;transition:opacity .12s;box-shadow:4px 4px 0 rgba(60,94,12,.35);z-index:5}
+#tip.on{opacity:1}
+/* explorer window inside the laptop screen */
+#ex{position:absolute;left:452px;top:222px;width:540px;height:350px;background:var(--pale);border:4px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 rgba(60,94,12,.35);display:none;flex-direction:column;font-family:var(--px);color:var(--ink);overflow:hidden}
+#ex.on{display:flex;animation:pop .16s ease-out}
+@keyframes pop{from{transform:scale(.9);opacity:0}to{transform:none;opacity:1}}
+#ex .tb{display:flex;align-items:center;gap:10px;height:42px;padding:0 6px 0 12px;background:var(--ink);color:var(--pale);font-size:24px;flex:none}
+#ex .tb span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xb{width:30px;height:30px;padding:0;border:3px solid var(--pale);background:var(--ink);color:var(--pale);font:700 20px/1 var(--px);cursor:pointer;border-radius:4px}
+.xb:hover{background:var(--pale);color:var(--ink)}
+#ex .ad{height:36px;margin:8px 10px 0;padding:0 10px;display:flex;align-items:center;border:3px solid var(--ink);background:#fff;font-size:20px;white-space:nowrap;overflow:hidden;flex:none}
+#ex .gr{flex:1;display:grid;grid-template-columns:repeat(3,1fr);align-content:start;gap:6px;padding:12px 10px;overflow:auto}
+.fi{display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 4px;border:0;background:transparent;color:var(--ink);font:20px/1.25 var(--px);cursor:pointer;border-radius:6px;text-align:center}
+.fi svg{width:64px;height:64px}
+.fi:hover,.fi:focus-visible{background:rgba(60,94,12,.14);outline:none}
+#ex .st{height:32px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);background:var(--lime);font-size:18px;flex:none}
+#cclip{position:absolute;left:279px;top:175px;width:749px;height:481px;overflow:hidden;pointer-events:none;border-radius:10px;z-index:6}
+#cur{position:absolute;left:0;top:0;width:36px;height:51px;display:none;transform-origin:0 0;transition:transform .08s}
+#cur .ci{fill:#f3ffd6}#cur .co{fill:var(--ink)}
+#cur.down{transform:scale(.86)}
+#stage.cur,#stage.cur .ic,#stage.cur .fi,#stage.cur .xb{cursor:none}
+</style>
+<style>
+#hd{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px;font-family:var(--px);color:var(--ink)}
+#hd h1{margin:0;font:400 32px/1.15 var(--px);letter-spacing:.02em}
+#now{margin:0;font-size:16px;min-height:1.5em}
+#help{margin:0;max-width:640px;font-size:16px;line-height:1.8;color:#7a9a40}
+#help b{font-weight:400;color:var(--ink)}
+</style>
+<header id="hd">
+<h1>★C:\내 문서 포트폴리오★</h1>
+<p id="now">♡ 폴더를 골라 주세요</p>
+<p id="help"><b>폴더</b> 열기 → <b>파일</b> 고르기 → 브라우저 창으로 보기<br><b>말풍선</b> 가상 기획 · <b>편지</b> CV / 연락처 · <b>Esc</b> 닫기</p>
+</header>
+<div id="wrap">
+  <div id="stage">
+    <img src="assets/screen_bg.webp" style="left:273px;top:168px;width:763px;height:496px" alt="">
+    <div id="deco"></div>
+    <div id="icons"></div>
+    <div id="ex" role="dialog" aria-label="폴더">
+      <div class="tb"><span id="exT"></span><button class="xb" id="exX" aria-label="닫기">×</button></div>
+      <div class="ad" id="exA"></div>
+      <div class="gr" id="exG"></div>
+      <div class="st"><span id="exN"></span><span>샘플 항목</span></div>
+    </div>
+    <div id="cclip"><svg id="cur" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="ci"/><path class="co"/></svg></div>
+    <img src="assets/frame.webp" style="left:0;top:0;width:1312px;height:1199px" alt="연두색 반투명 노트북">
+    <img src="assets/stickers/star_silver_top.png" style="left:238px;top:116px;width:63px;height:64px" alt="">
+    <img src="assets/stickers/flower.png" style="left:193px;top:214px;width:50px;height:49px" alt="">
+    <img src="assets/stickers/heart_silver.png" style="left:1052px;top:450px;width:66px;height:67px" alt="">
+    <img src="assets/stickers/star_silver_bottom.png" style="left:266px;top:1052px;width:76px;height:51px" alt="">
+    <img src="assets/stickers/moon_star.png" style="left:916px;top:960px;width:199px;height:93px" alt="">
+    <div id="tip"></div>
+  </div>
+</div>
+<footer id="ft"></footer>
+
+<style>
+/* XP-style browser popup outside the laptop */
+#ov{position:fixed;inset:0;z-index:50;background:rgba(60,94,12,.28);display:none}
+#ov.on{display:block}
+#bw{position:absolute;width:min(960px,calc(100vw - 32px));height:min(680px,calc(100dvh - 32px));display:flex;flex-direction:column;background:var(--pale);border:3px solid var(--ink);border-radius:10px 10px 4px 4px;box-shadow:8px 8px 0 rgba(60,94,12,.4);font-family:var(--px);color:var(--ink);overflow:hidden;animation:pop .18s ease-out}
+#bw.max{left:0!important;top:0!important;width:100vw;height:100dvh;border-radius:0}
+#bw .tb{display:flex;align-items:center;gap:8px;height:38px;padding:0 6px 0 12px;background:var(--ink);color:var(--pale);font-size:16px;flex:none;cursor:move;touch-action:none}
+#bw .tb span{flex:1;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#bw .xb{width:28px;height:26px;font-size:16px;border-width:2px}
+.mn{display:flex;gap:16px;height:28px;align-items:center;padding:0 12px;background:var(--lime);border-bottom:2px solid var(--ink);font-size:14px;flex:none;white-space:nowrap;overflow:hidden}
+.nv{display:flex;align-items:center;gap:6px;padding:6px 10px;background:var(--lime);border-bottom:2px solid var(--ink);flex:none}
+.nb{height:32px;min-width:44px;padding:0 10px;border:2px solid var(--ink);background:var(--pale);color:var(--ink);font:14px var(--px);cursor:pointer;border-radius:4px;white-space:nowrap}
+.nb:hover:not(:disabled){background:var(--mid)}
+.nb:disabled{opacity:.4;cursor:default}
+.url{flex:1;height:32px;display:flex;align-items:center;gap:8px;padding:0 10px;border:2px solid var(--ink);background:#fff;font-size:14px;white-space:nowrap;overflow:hidden}
+.url b{font-weight:400;color:#7a9a40;flex:none}
+.pg{flex:1;display:grid;grid-template-columns:220px minmax(0,1fr);overflow:hidden;background:var(--pale)}
+.sd{border-right:2px solid var(--ink);background:var(--lime);padding:16px 14px;overflow:auto}
+.pf{display:flex;flex-direction:column;align-items:center;gap:8px;padding-bottom:16px;margin-bottom:12px;border-bottom:2px dashed var(--ink);font-size:14px}
+.av{width:96px;height:96px;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,var(--pale) 0 6px,var(--mid) 6px 12px);border-radius:4px}
+.sd h3{margin:0 0 8px;font:400 14px var(--px)}
+.ct{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+.ct button{width:100%;min-height:36px;display:flex;justify-content:space-between;align-items:center;padding:4px 8px;border:0;background:transparent;color:var(--ink);font:15px var(--px);text-align:left;cursor:pointer;border-radius:4px}
+.ct button:hover{background:rgba(60,94,12,.14)}
+.ct button.on{background:var(--ink);color:var(--pale)}
+.mc{overflow:auto;padding:24px 28px 40px}
+.bc{font-size:13px;color:#6b8a30;margin-bottom:10px}
+.mc h1{margin:0 0 12px;font:400 30px/1.25 var(--px)}
+.mt{display:flex;flex-wrap:wrap;gap:6px 18px;padding:10px 12px;border:2px solid var(--ink);background:var(--lime);font-size:14px;margin-bottom:20px}
+.ph{display:grid;place-items:center;border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#fff 0 8px,var(--pale) 8px 16px);font-size:14px;color:#6b8a30}
+.g1{aspect-ratio:16/9;margin-bottom:12px}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
+.g2 .ph{aspect-ratio:4/3}
+.mc p{margin:0 0 14px;font-size:16px;line-height:1.8}
+.pn{display:flex;justify-content:space-between;gap:12px;margin-top:28px;padding-top:16px;border-top:2px dashed var(--ink)}
+.ls{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px}
+.cd{display:flex;flex-direction:column;gap:8px;padding:10px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:15px var(--px);text-align:left;cursor:pointer;border-radius:4px}
+.cd:hover{background:var(--lime)}
+.cd .ph{aspect-ratio:4/3;font-size:12px}
+.cd small{font-size:12px;color:#6b8a30}
+.bsb{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:2px solid var(--ink);background:var(--lime);font-size:12px;flex:none}
+@media (max-width:720px){
+  #bw{left:0!important;top:0!important;width:100vw;height:100dvh;border-radius:0;border:0}
+  #bw .tb{cursor:default}
+  .mn{display:none}
+  .pg{grid-template-columns:1fr;grid-template-rows:auto auto;align-content:start;overflow:auto}
+  .sd{border-right:0;border-bottom:2px solid var(--ink);padding:10px 12px;overflow:visible}
+  .pf{display:none}
+  .sd h3{display:none}
+  .ct{flex-direction:row;overflow-x:auto;gap:6px}
+  .ct li{flex:none}
+  .ct button{width:auto;white-space:nowrap;border:2px solid var(--ink)}
+  .ct button em{display:none}
+  .mc{overflow:visible;padding:18px 16px 32px}
+  .nb.hm{display:none}
+}
+</style>
+<div id="ov">
+  <div id="bw" role="dialog" aria-modal="true" aria-label="포트폴리오 브라우저">
+    <div class="tb" id="bwTb"><span id="bwT"></span>
+      <button class="xb" data-a="min" aria-label="최소화">_</button><button class="xb" data-a="max" aria-label="최대화">□</button><button class="xb" data-a="close" aria-label="닫기">×</button>
+    </div>
+    <div class="mn"><span>파일(F)</span><span>편집(E)</span><span>보기(V)</span><span>즐겨찾기(A)</span><span>도구(T)</span><span>도움말(H)</span></div>
+    <div class="nv">
+      <button class="nb" id="bBack" aria-label="뒤로">◀ 뒤로</button>
+      <button class="nb" id="bFwd" aria-label="앞으로">▶</button>
+      <button class="nb hm" id="bHome">홈</button>
+      <div class="url"><b>주소</b><span id="bUrl"></span></div>
+    </div>
+    <div class="pg">
+      <aside class="sd">
+        <div class="pf"><div class="av"></div><span>프로필 자리</span></div>
+        <h3>카테고리</h3>
+        <ul class="ct" id="bCats"></ul>
+      </aside>
+      <main class="mc" id="bMain"></main>
+    </div>
+    <div class="bsb"><span>완료</span><span>샘플 내용</span></div>
+  </div>
+</div>
+
+<script>
+{
+const P={"folder_exhibit": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM6 10h11v1h-11zM22 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM13 12h2v1h-2zM16 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM22 13h1v1h-1zM0 14h1v1h-1zM6 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM16 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h3v1h-3zM14 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM0 17h1v1h-1zM6 17h1v1h-1zM8 17h5v1h-5zM14 17h3v1h-3zM22 17h1v1h-1zM0 18h1v1h-1zM6 18h11v1h-11zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_personal": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM10 11h3v1h-3zM22 11h1v1h-1zM0 12h1v1h-1zM10 12h3v1h-3zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h11v1h-11zM22 13h1v1h-1zM0 14h1v1h-1zM7 14h9v1h-9zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM22 15h1v1h-1zM0 16h1v1h-1zM8 16h7v1h-7zM22 16h1v1h-1zM0 17h1v1h-1zM7 17h4v1h-4zM12 17h4v1h-4zM22 17h1v1h-1zM0 18h1v1h-1zM7 18h3v1h-3zM13 18h3v1h-3zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_bootcamp": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM8 11h7v1h-7zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h11v1h-11zM22 12h1v1h-1zM0 13h1v1h-1zM5 13h13v1h-13zM22 13h1v1h-1zM0 14h1v1h-1zM8 14h7v1h-7zM17 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM17 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM9 16h5v1h-5zM16 16h2v1h-2zM22 16h1v1h-1zM0 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "plan_1": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM12 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h2v1h-2zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM12 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_2": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM11 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_3": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h2v1h-2zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_4": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM11 7h3v1h-3zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "mail": "M1 5h22v1h-22zM1 6h2v1h-2zM21 6h2v1h-2zM1 7h1v1h-1zM3 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM17 10h1v1h-1zM22 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM1 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM22 12h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM22 13h1v1h-1zM1 14h1v1h-1zM10 14h4v1h-4zM22 14h1v1h-1zM1 15h1v1h-1zM22 15h1v1h-1zM1 16h1v1h-1zM22 16h1v1h-1zM1 17h1v1h-1zM22 17h1v1h-1zM1 18h22v1h-22z", "trash": "M9 3h6v1h-6zM9 4h1v1h-1zM14 4h1v1h-1zM2 5h20v1h-20zM2 6h1v1h-1zM21 6h1v1h-1zM2 7h20v1h-20zM3 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM3 18h1v1h-1zM20 18h1v1h-1zM4 19h16v1h-16z", "burst": "M16 0h1v1h-1zM16 1h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM5 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM27 5h2v1h-2zM5 6h3v1h-3zM14 6h1v1h-1zM19 6h1v1h-1zM25 6h3v1h-3zM6 7h1v1h-1zM8 7h2v1h-2zM14 7h1v1h-1zM19 7h1v1h-1zM23 7h2v1h-2zM27 7h1v1h-1zM6 8h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM20 8h3v1h-3zM26 8h1v1h-1zM7 9h1v1h-1zM12 9h2v1h-2zM20 9h1v1h-1zM26 9h1v1h-1zM7 10h1v1h-1zM25 10h1v1h-1zM8 11h1v1h-1zM25 11h1v1h-1zM8 12h1v1h-1zM24 12h1v1h-1zM8 13h2v1h-2zM24 13h2v1h-2zM6 14h2v1h-2zM26 14h2v1h-2zM4 15h2v1h-2zM28 15h3v1h-3zM2 16h2v1h-2zM31 16h2v1h-2zM0 17h2v1h-2zM30 17h2v1h-2zM2 18h3v1h-3zM28 18h2v1h-2zM5 19h3v1h-3zM26 19h2v1h-2zM8 20h2v1h-2zM24 20h2v1h-2zM9 21h1v1h-1zM25 21h1v1h-1zM8 22h1v1h-1zM25 22h1v1h-1zM8 23h1v1h-1zM26 23h1v1h-1zM7 24h1v1h-1zM13 24h1v1h-1zM20 24h2v1h-2zM26 24h1v1h-1zM7 25h1v1h-1zM11 25h3v1h-3zM19 25h1v1h-1zM22 25h2v1h-2zM27 25h1v1h-1zM6 26h1v1h-1zM9 26h2v1h-2zM14 26h1v1h-1zM19 26h1v1h-1zM24 26h2v1h-2zM27 26h1v1h-1zM6 27h3v1h-3zM14 27h1v1h-1zM18 27h1v1h-1zM26 27h3v1h-3zM5 28h2v1h-2zM14 28h1v1h-1zM18 28h1v1h-1zM28 28h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM16 31h1v1h-1zM16 32h1v1h-1z", "sparkle": "M7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h2v1h-2zM6 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM3 6h4v1h-4zM8 6h3v1h-3zM0 7h4v1h-4zM11 7h4v1h-4zM4 8h3v1h-3zM8 8h4v1h-4zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM6 11h2v1h-2zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z", "cursor_out": "M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z", "cursor_in": "M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z", "_sizes": {"burst": 34, "sparkle": 15, "cursor": [12, 17]}, "file": "M4 2h12v1h-12zM4 3h1v1h-1zM15 3h2v1h-2zM4 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM4 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM4 6h1v1h-1zM15 6h4v1h-4zM4 7h1v1h-1zM18 7h1v1h-1zM4 8h1v1h-1zM6 8h11v1h-11zM18 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM13 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM4 15h1v1h-1zM6 15h7v1h-7zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM4 16h1v1h-1zM6 16h11v1h-11zM18 16h1v1h-1zM4 17h1v1h-1zM18 17h1v1h-1zM4 18h1v1h-1zM7 18h9v1h-9zM18 18h1v1h-1zM4 19h1v1h-1zM18 19h1v1h-1zM4 20h1v1h-1zM7 20h6v1h-6zM18 20h1v1h-1zM4 21h15v1h-15z"};
+const svg=(k,n=24)=>`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${P[k]}"/></svg>`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// sample data: replace with real projects later
+const mk=(pre,n)=>Array.from({length:n},(_,i)=>({t:`${pre} ${String(i+1).padStart(2,'0')}`,date:'2024.03 – 2024.06',role:'기획 · 디자인',tool:'Figma, Photoshop'}));
+const CATS=[
+ {id:'school',name:'학교 작품 / 전시',dir:'학교 작품',items:mk('샘플 작품',4)},
+ {id:'personal',name:'개인 프로젝트',dir:'개인 프로젝트',items:mk('샘플 프로젝트',3)},
+ {id:'bootcamp',name:'부트캠프 프로젝트',dir:'부트캠프',items:mk('샘플 과제',5)},
+ {id:'plan',name:'가상 기획',dir:'가상 기획',items:[1,2,3,4].map(n=>({t:`가상 기획 0${n}`,date:'기획안',role:'기획',tool:'샘플'}))}
+];
+const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
+
+// decorations
+const D=[['burst',771,297,116,34],['sparkle',540,330,53,15],['sparkle',496,395,52,15]];
+document.getElementById('deco').innerHTML=D.map(([k,x,y,s,n])=>`<svg class="dec" viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges" style="left:${x}px;top:${y}px;width:${s}px;height:${s}px"><path d="${P[k]}"/></svg>`).join('');
+
+// desktop icons: [id, label, cx, cy, size, tip side, action]
+const L=[
+ ['folder_exhibit','학교 작품 / 전시',370,287,80,'r','f:school'],
+ ['folder_personal','개인 프로젝트',370,374,80,'r','f:personal'],
+ ['folder_bootcamp','부트캠프 프로젝트',370,460,80,'r','f:bootcamp'],
+ ['trash','휴지통',370,544,80,'r','trash'],
+ ['plan_1','가상 기획 01',503,621,54,'t','p:plan:0'],
+ ['plan_2','가상 기획 02',585,621,54,'t','p:plan:1'],
+ ['plan_3','가상 기획 03',665,621,54,'t','p:plan:2'],
+ ['plan_4','가상 기획 04',743,621,54,'t','p:plan:3'],
+ ['mail','CV / 연락처',822,621,54,'t','link']
+];
+const LINK={mail:'https://hxaxn.github.io/mp3.txt/'};
+const box=document.getElementById('icons'), tip=document.getElementById('tip');
+box.innerHTML=L.map(([id,lab,x,y,s])=>{
+  const tag=LINK[id]?'a':'button', href=LINK[id]?` href="${LINK[id]}"`:'';
+  return `<${tag} class="ic" data-id="${id}"${href} aria-label="${lab}" style="left:${x-s/2}px;top:${y-s/2}px;width:${s}px;height:${s}px">${svg(id)}</${tag}>`;
+}).join('');
+const byId=Object.fromEntries(L.map(r=>[r[0],r]));
+function show(b){
+  const [id,lab,x,y,s,side]=byId[b.dataset.id];
+  tip.textContent=lab; tip.classList.add('on');
+  const w=tip.offsetWidth,h=tip.offsetHeight;
+  if(side==='r'){tip.style.left=(x+s/2+12)+'px';tip.style.top=(y-h/2)+'px'}
+  else{tip.style.left=(x-w/2)+'px';tip.style.top=(y-s/2-h-14)+'px'}
+}
+const hide=()=>tip.classList.remove('on');
+
+// explorer inside the screen
+const nowEl=document.getElementById('now');
+const setNow=()=>{
+  if(ov.classList.contains('on')&&hist[hi]){const v=hist[hi],c=CAT[v.c];nowEl.textContent='♪ 보는 중: '+(v.i==null?c.name:c.items[v.i].t);return}
+  nowEl.textContent=exCat?'▶ 열린 폴더: '+CAT[exCat].name:'♡ 폴더를 골라 주세요';
+};
+const ex=document.getElementById('ex');
+let exCat=null;
+function openFolder(cid,btn){
+  const c=CAT[cid]; exCat=cid;
+  document.getElementById('exT').textContent=c.name;
+  document.getElementById('exA').textContent=`C:\\내 문서\\포트폴리오\\${c.dir}`;
+  document.getElementById('exN').textContent=`${c.items.length}개 항목`;
+  document.getElementById('exG').innerHTML=c.items.map((it,i)=>`<button class="fi" data-i="${i}">${svg('file')}<span>${esc(it.t)}</span></button>`).join('');
+  ex.classList.remove('on'); void ex.offsetWidth; ex.classList.add('on');
+  box.querySelectorAll('.ic.sel').forEach(o=>o.classList.remove('sel'));
+  btn&&btn.classList.add('sel');
+  setNow();
+}
+function closeFolder(){ex.classList.remove('on');exCat=null;box.querySelectorAll('.ic.sel').forEach(o=>o.classList.remove('sel'));setNow()}
+document.getElementById('exX').addEventListener('click',closeFolder);
+document.getElementById('exG').addEventListener('click',e=>{
+  const f=e.target.closest('.fi'); if(f) openBrowser({c:exCat,i:+f.dataset.i});
+});
+
+box.querySelectorAll('.ic').forEach(b=>{
+  b.addEventListener('pointerenter',()=>show(b));
+  b.addEventListener('pointerleave',hide);
+  b.addEventListener('focus',()=>show(b));
+  b.addEventListener('blur',hide);
+  b.addEventListener('click',()=>{
+    const act=byId[b.dataset.id][6]; hide();
+    if(act==='trash'){b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); return}
+    if(act.startsWith('f:')){const cid=act.slice(2); exCat===cid?closeFolder():openFolder(cid,b); return}
+    if(act.startsWith('p:')){const [,c,i]=act.split(':'); openBrowser({c,i:+i}); return}
+  });
+  b.addEventListener('animationend',()=>b.classList.remove('wob'));
+});
+
+// browser popup
+const ov=document.getElementById('ov'), bw=document.getElementById('bw'), main=document.getElementById('bMain');
+let hist=[], hi=-1;
+function urlOf(v){return v.i==null?`http://portfolio/${v.c}/`:`http://portfolio/${v.c}/${String(v.i+1).padStart(2,'0')}.html`}
+function render(){
+  const v=hist[hi], c=CAT[v.c];
+  document.getElementById('bUrl').textContent=urlOf(v);
+  document.getElementById('bBack').disabled=hi<=0;
+  document.getElementById('bFwd').disabled=hi>=hist.length-1;
+  document.getElementById('bCats').innerHTML=CATS.map(k=>`<li><button data-c="${k.id}" class="${k.id===v.c?'on':''}">${esc(k.name)}<em>(${k.items.length})</em></button></li>`).join('');
+  if(v.i==null){
+    document.getElementById('bwT').textContent=`${c.name} - 포트폴리오`;
+    main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)}</div><h1>${esc(c.name)}</h1>
+      <div class="ls">${c.items.map((it,i)=>`<button class="cd" data-i="${i}"><div class="ph">이미지</div>${esc(it.t)}<small>${esc(it.date)}</small></button>`).join('')}</div>`;
+  }else{
+    const it=c.items[v.i], pv=c.items[v.i-1], nx=c.items[v.i+1];
+    document.getElementById('bwT').textContent=`${it.t} - 포트폴리오`;
+    main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)} › ${esc(it.t)}</div><h1>${esc(it.t)}</h1>
+      <div class="mt"><span>기간 · ${esc(it.date)}</span><span>역할 · ${esc(it.role)}</span><span>도구 · ${esc(it.tool)}</span></div>
+      <div class="ph g1">대표 이미지</div>
+      <div class="g2"><div class="ph">이미지</div><div class="ph">이미지</div></div>
+      <p>프로젝트 소개가 들어갈 자리예요. 무엇을 왜 만들었는지 두세 문장으로 씁니다.</p>
+      <p>과정과 결과가 들어갈 자리예요. 맡은 일, 고민한 점, 결과물을 순서대로 적습니다.</p>
+      <div class="pn">${pv?`<button class="nb" data-i="${v.i-1}">◀ ${esc(pv.t)}</button>`:'<span></span>'}${nx?`<button class="nb" data-i="${v.i+1}">${esc(nx.t)} ▶</button>`:'<span></span>'}</div>`;
+  }
+  main.scrollTop=0;
+  setNow();
+}
+function go(v){hist=hist.slice(0,hi+1);hist.push(v);hi=hist.length-1;render()}
+function openBrowser(v){
+  const was=ov.classList.contains('on');
+  hist=[];hi=-1;go(v);
+  if(!was){
+    ov.classList.add('on');
+    const W=bw.offsetWidth,H=bw.offsetHeight;
+    bw.style.left=Math.max(16,(innerWidth-W)/2)+'px'; bw.style.top=Math.max(16,(innerHeight-H)/2)+'px';
+  }
+  bw.querySelector('[data-a=close]').focus();
+  setNow();
+}
+function closeBrowser(){ov.classList.remove('on');bw.classList.remove('max');setNow()}
+document.getElementById('bBack').addEventListener('click',()=>{if(hi>0){hi--;render()}});
+document.getElementById('bFwd').addEventListener('click',()=>{if(hi<hist.length-1){hi++;render()}});
+document.getElementById('bHome').addEventListener('click',()=>go({c:hist[hi].c,i:null}));
+document.getElementById('bCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go({c:b.dataset.c,i:null})});
+main.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go({c:hist[hi].c,i:+b.dataset.i})});
+bw.querySelectorAll('.tb .xb').forEach(b=>b.addEventListener('click',e=>{
+  e.stopPropagation();
+  const a=b.dataset.a;
+  if(a==='max') bw.classList.toggle('max'); else closeBrowser();
+}));
+ov.addEventListener('click',e=>{if(e.target===ov) closeBrowser()});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.contains('on'))closeBrowser();else if(exCat)closeFolder()}});
+// drag by title bar
+const tb=document.getElementById('bwTb'); let drag=null;
+tb.addEventListener('pointerdown',e=>{
+  if(e.target.closest('.xb')||bw.classList.contains('max')||innerWidth<=720) return;
+  drag={x:e.clientX-bw.offsetLeft,y:e.clientY-bw.offsetTop}; tb.setPointerCapture(e.pointerId);
+});
+tb.addEventListener('pointermove',e=>{
+  if(!drag) return;
+  const x=Math.min(innerWidth-80,Math.max(80-bw.offsetWidth,e.clientX-drag.x));
+  const y=Math.min(innerHeight-38,Math.max(0,e.clientY-drag.y));
+  bw.style.left=x+'px'; bw.style.top=y+'px';
+});
+tb.addEventListener('pointerup',()=>drag=null);
+tb.addEventListener('dblclick',e=>{if(!e.target.closest('.xb'))bw.classList.toggle('max')});
+
+// fit the laptop
+const wrap=document.getElementById('wrap'), stage=document.getElementById('stage');
+function fit(){
+  const z=Math.max(.2,Math.min((innerWidth-24)/1312,(innerHeight-220)/1199,1));
+  stage.style.transform=`scale(${z})`;
+  wrap.style.width=1312*z+'px'; wrap.style.height=1199*z+'px';
+}
+addEventListener('resize',fit); fit();
+
+// custom cursor inside the screen
+const cur=document.getElementById('cur');
+cur.querySelector('.ci').setAttribute('d',P.cursor_in);
+cur.querySelector('.co').setAttribute('d',P.cursor_out);
+const HOLE={x:279,y:175,w:749,h:481};
+stage.addEventListener('pointermove',e=>{
+  if(e.pointerType==='touch') return;
+  const r=stage.getBoundingClientRect(), z=r.width/1312;
+  const x=(e.clientX-r.left)/z, y=(e.clientY-r.top)/z;
+  const inside=x>=HOLE.x&&x<=HOLE.x+HOLE.w&&y>=HOLE.y&&y<=HOLE.y+HOLE.h;
+  stage.classList.toggle('cur',inside);
+  cur.style.display=inside?'block':'none';
+  if(inside) cur.style.left=(x-HOLE.x)+'px', cur.style.top=(y-HOLE.y)+'px';
+});
+stage.addEventListener('pointerleave',()=>{stage.classList.remove('cur');cur.style.display='none'});
+stage.addEventListener('pointerdown',()=>cur.classList.add('down'));
+addEventListener('pointerup',()=>cur.classList.remove('down'));
+}
+</script>
+</body>
+</html>
