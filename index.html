@@ -46,6 +46,18 @@ body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction
 .fi svg{width:64px;height:64px}
 .fi:hover,.fi:focus-visible{background:rgba(60,94,12,.14);outline:none}
 #ex .st{height:32px;padding:0 12px;display:flex;align-items:center;justify-content:space-between;border-top:3px solid var(--ink);background:var(--lime);font-size:18px;flex:none}
+#wt{position:absolute;left:484px;top:318px;width:340px;background:var(--pale);border:4px solid var(--ink);border-radius:8px;box-shadow:6px 6px 0 rgba(60,94,12,.35);font-family:var(--px);color:var(--ink);display:none;z-index:4;overflow:hidden;cursor:pointer}
+#wt.on{display:block;animation:pop .16s ease-out}
+#wt .tb{height:40px;display:flex;align-items:center;padding:0 12px;background:var(--ink);color:var(--pale);font-size:22px}
+#wt .wb{display:flex;align-items:center;gap:20px;padding:24px 26px;font-size:28px}
+.hg{width:64px;height:64px;flex:none;animation:hg 1.6s steps(1) infinite}
+.hg path,#curW path{fill:var(--ink);stroke:var(--ink);stroke-width:.4}
+@keyframes hg{0%,45%{transform:rotate(0)}50%,95%{transform:rotate(180deg)}}
+#wt i{font-style:normal;animation:dt 1.2s infinite}#wt i:nth-child(2){animation-delay:.2s}#wt i:nth-child(3){animation-delay:.4s}
+@keyframes dt{0%,20%{opacity:0}40%,100%{opacity:1}}
+#curW{position:absolute;left:0;top:0;width:44px;height:44px;display:none;margin:-22px 0 0 -22px;animation:hg 1.6s steps(1) infinite}
+.bload{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;min-height:320px;font-size:22px}
+.bload .hg{width:72px;height:72px}
 #cclip{position:absolute;left:279px;top:175px;width:749px;height:481px;overflow:hidden;pointer-events:none;border-radius:10px;z-index:6}
 #cur{position:absolute;left:0;top:0;width:36px;height:51px;display:none;transform-origin:0 0;transition:transform .08s}
 #cur .ci{fill:#f3ffd6}#cur .co{fill:var(--ink)}
@@ -73,9 +85,10 @@ body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction
       <div class="tb"><span id="exT"></span><button class="xb" id="exX" aria-label="닫기">×</button></div>
       <div class="ad" id="exA"></div>
       <div class="gr" id="exG"></div>
-      <div class="st"><span id="exN"></span><span>샘플 항목</span></div>
+      <div class="st"><span id="exN"></span><span id="exS">샘플 항목</span></div>
     </div>
-    <div id="cclip"><svg id="cur" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="ci"/><path class="co"/></svg></div>
+    <div id="wt" role="status" aria-live="polite"><div class="tb"><span>잠시만요</span></div><div class="wb"><svg class="hg" viewBox="0 0 24 24" shape-rendering="crispEdges"><path id="hgP"/></svg><span>로딩 중<i>.</i><i>.</i><i>.</i></span></div></div>
+    <div id="cclip"><svg id="cur" viewBox="0 0 12 17" shape-rendering="crispEdges"><path class="ci"/><path class="co"/></svg><svg id="curW" viewBox="0 0 24 24" shape-rendering="crispEdges"><path id="curWP"/></svg></div>
     <img src="assets/frame.webp" style="left:0;top:0;width:1312px;height:1199px" alt="연두색 반투명 노트북">
     <img src="assets/stickers/star_silver_top.png" style="left:238px;top:116px;width:63px;height:64px" alt="">
     <img src="assets/stickers/flower.png" style="left:193px;top:214px;width:50px;height:49px" alt="">
@@ -127,6 +140,30 @@ body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction
 .cd:hover{background:var(--lime)}
 .cd .ph{aspect-ratio:4/3;font-size:12px}
 .cd small{font-size:12px;color:#6b8a30}
+.sub{margin:-4px 0 14px;font-size:16px;color:#6b8a30}
+.stt{display:grid;grid-template-columns:repeat(auto-fit,minmax(112px,1fr));gap:8px;margin:6px 0 22px}
+.stt div{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border:2px solid var(--ink);background:#fff}
+.stt b{font:400 24px/1.1 var(--px)}.stt span{font-size:13px}.stt small{font-size:12px;color:#6b8a30}
+.sv{border:2px solid var(--ink);background:#fff;margin-bottom:14px}
+.sv img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:var(--lime);cursor:pointer}
+.svb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-top:2px solid var(--ink);background:var(--lime);font-size:14px}
+.lk{display:flex;flex-wrap:wrap;gap:8px}.lk a{display:inline-flex;align-items:center;text-decoration:none}
+.cd .th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
+.en{margin:0 0 18px;border:2px dashed var(--ink);padding:8px 12px;background:#fff}
+.en summary{cursor:pointer;font-size:14px}.en p{font-size:14px;line-height:1.7;color:#4c6a1e;margin:10px 0 0}
+.cw{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:14px 16px;border:2px solid var(--ink);background:var(--lime);margin:8px 0 0}.cw p{margin:0;font-size:15px}
+.og{display:inline-block;vertical-align:middle;margin-left:6px;padding:2px 8px;border:2px solid var(--ink);background:var(--mid);font-size:14px;border-radius:4px}
+.ogs{font-size:16px;color:#6b8a30}
+.src{margin-top:-6px!important;font-size:13px!important}.src a{color:#5d7d22}
+.gh{margin:22px 0 10px;font:400 18px var(--px)}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px}
+.gi{padding:0;border:2px solid var(--ink);background:#fff;cursor:zoom-in;display:block}
+.gi img{display:block;width:100%;aspect-ratio:1;object-fit:cover}
+.gi:hover{outline:3px solid var(--mid)}
+#lb{position:absolute;inset:38px 0 0;z-index:5;background:rgba(243,255,214,.96);display:flex;align-items:center;justify-content:center;padding:20px;cursor:zoom-out}
+#lb[hidden]{display:none}
+#lb img{max-width:100%;max-height:100%;border:2px solid var(--ink);background:#fff}
+#lb .xb{position:absolute;top:10px;right:10px;width:34px;height:32px;background:var(--ink);color:var(--pale)}
 .bsb{height:26px;display:flex;align-items:center;justify-content:space-between;padding:0 12px;border-top:2px solid var(--ink);background:var(--lime);font-size:12px;flex:none}
 @media (max-width:720px){
   #bw{left:0!important;top:0!important;width:100vw;height:100dvh;border-radius:0;border:0}
@@ -164,23 +201,77 @@ body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction
       </aside>
       <main class="mc" id="bMain"></main>
     </div>
-    <div class="bsb"><span>완료</span><span>샘플 내용</span></div>
+    <div id="lb" hidden><img id="lbI" alt=""><button class="xb" id="lbX" aria-label="닫기">×</button></div>
+    <div class="bsb"><span>완료</span><span id="bSmp">샘플 내용</span></div>
   </div>
 </div>
 
 <script>
 {
-const P={"folder_exhibit": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM6 10h11v1h-11zM22 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM13 12h2v1h-2zM16 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM22 13h1v1h-1zM0 14h1v1h-1zM6 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM16 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h3v1h-3zM14 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM0 17h1v1h-1zM6 17h1v1h-1zM8 17h5v1h-5zM14 17h3v1h-3zM22 17h1v1h-1zM0 18h1v1h-1zM6 18h11v1h-11zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_personal": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM10 11h3v1h-3zM22 11h1v1h-1zM0 12h1v1h-1zM10 12h3v1h-3zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h11v1h-11zM22 13h1v1h-1zM0 14h1v1h-1zM7 14h9v1h-9zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM22 15h1v1h-1zM0 16h1v1h-1zM8 16h7v1h-7zM22 16h1v1h-1zM0 17h1v1h-1zM7 17h4v1h-4zM12 17h4v1h-4zM22 17h1v1h-1zM0 18h1v1h-1zM7 18h3v1h-3zM13 18h3v1h-3zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_bootcamp": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM8 11h7v1h-7zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h11v1h-11zM22 12h1v1h-1zM0 13h1v1h-1zM5 13h13v1h-13zM22 13h1v1h-1zM0 14h1v1h-1zM8 14h7v1h-7zM17 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM17 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM9 16h5v1h-5zM16 16h2v1h-2zM22 16h1v1h-1zM0 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "plan_1": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM12 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h2v1h-2zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM12 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_2": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM11 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_3": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h2v1h-2zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_4": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM11 7h3v1h-3zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "mail": "M1 5h22v1h-22zM1 6h2v1h-2zM21 6h2v1h-2zM1 7h1v1h-1zM3 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM17 10h1v1h-1zM22 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM1 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM22 12h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM22 13h1v1h-1zM1 14h1v1h-1zM10 14h4v1h-4zM22 14h1v1h-1zM1 15h1v1h-1zM22 15h1v1h-1zM1 16h1v1h-1zM22 16h1v1h-1zM1 17h1v1h-1zM22 17h1v1h-1zM1 18h22v1h-22z", "trash": "M9 3h6v1h-6zM9 4h1v1h-1zM14 4h1v1h-1zM2 5h20v1h-20zM2 6h1v1h-1zM21 6h1v1h-1zM2 7h20v1h-20zM3 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM3 18h1v1h-1zM20 18h1v1h-1zM4 19h16v1h-16z", "burst": "M16 0h1v1h-1zM16 1h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM5 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM27 5h2v1h-2zM5 6h3v1h-3zM14 6h1v1h-1zM19 6h1v1h-1zM25 6h3v1h-3zM6 7h1v1h-1zM8 7h2v1h-2zM14 7h1v1h-1zM19 7h1v1h-1zM23 7h2v1h-2zM27 7h1v1h-1zM6 8h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM20 8h3v1h-3zM26 8h1v1h-1zM7 9h1v1h-1zM12 9h2v1h-2zM20 9h1v1h-1zM26 9h1v1h-1zM7 10h1v1h-1zM25 10h1v1h-1zM8 11h1v1h-1zM25 11h1v1h-1zM8 12h1v1h-1zM24 12h1v1h-1zM8 13h2v1h-2zM24 13h2v1h-2zM6 14h2v1h-2zM26 14h2v1h-2zM4 15h2v1h-2zM28 15h3v1h-3zM2 16h2v1h-2zM31 16h2v1h-2zM0 17h2v1h-2zM30 17h2v1h-2zM2 18h3v1h-3zM28 18h2v1h-2zM5 19h3v1h-3zM26 19h2v1h-2zM8 20h2v1h-2zM24 20h2v1h-2zM9 21h1v1h-1zM25 21h1v1h-1zM8 22h1v1h-1zM25 22h1v1h-1zM8 23h1v1h-1zM26 23h1v1h-1zM7 24h1v1h-1zM13 24h1v1h-1zM20 24h2v1h-2zM26 24h1v1h-1zM7 25h1v1h-1zM11 25h3v1h-3zM19 25h1v1h-1zM22 25h2v1h-2zM27 25h1v1h-1zM6 26h1v1h-1zM9 26h2v1h-2zM14 26h1v1h-1zM19 26h1v1h-1zM24 26h2v1h-2zM27 26h1v1h-1zM6 27h3v1h-3zM14 27h1v1h-1zM18 27h1v1h-1zM26 27h3v1h-3zM5 28h2v1h-2zM14 28h1v1h-1zM18 28h1v1h-1zM28 28h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM16 31h1v1h-1zM16 32h1v1h-1z", "sparkle": "M7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h2v1h-2zM6 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM3 6h4v1h-4zM8 6h3v1h-3zM0 7h4v1h-4zM11 7h4v1h-4zM4 8h3v1h-3zM8 8h4v1h-4zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM6 11h2v1h-2zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z", "cursor_out": "M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z", "cursor_in": "M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z", "_sizes": {"burst": 34, "sparkle": 15, "cursor": [12, 17]}, "file": "M4 2h12v1h-12zM4 3h1v1h-1zM15 3h2v1h-2zM4 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM4 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM4 6h1v1h-1zM15 6h4v1h-4zM4 7h1v1h-1zM18 7h1v1h-1zM4 8h1v1h-1zM6 8h11v1h-11zM18 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM13 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM4 15h1v1h-1zM6 15h7v1h-7zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM4 16h1v1h-1zM6 16h11v1h-11zM18 16h1v1h-1zM4 17h1v1h-1zM18 17h1v1h-1zM4 18h1v1h-1zM7 18h9v1h-9zM18 18h1v1h-1zM4 19h1v1h-1zM18 19h1v1h-1zM4 20h1v1h-1zM7 20h6v1h-6zM18 20h1v1h-1zM4 21h15v1h-15z"};
+const P={"folder_exhibit": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM6 10h11v1h-11zM22 10h1v1h-1zM0 11h1v1h-1zM6 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h1v1h-1zM13 12h2v1h-2zM16 12h1v1h-1zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h1v1h-1zM13 13h2v1h-2zM16 13h1v1h-1zM22 13h1v1h-1zM0 14h1v1h-1zM6 14h1v1h-1zM16 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM6 15h1v1h-1zM10 15h1v1h-1zM16 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM6 16h1v1h-1zM9 16h3v1h-3zM14 16h1v1h-1zM16 16h1v1h-1zM22 16h1v1h-1zM0 17h1v1h-1zM6 17h1v1h-1zM8 17h5v1h-5zM14 17h3v1h-3zM22 17h1v1h-1zM0 18h1v1h-1zM6 18h11v1h-11zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_personal": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM10 11h3v1h-3zM22 11h1v1h-1zM0 12h1v1h-1zM10 12h3v1h-3zM22 12h1v1h-1zM0 13h1v1h-1zM6 13h11v1h-11zM22 13h1v1h-1zM0 14h1v1h-1zM7 14h9v1h-9zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM22 15h1v1h-1zM0 16h1v1h-1zM8 16h7v1h-7zM22 16h1v1h-1zM0 17h1v1h-1zM7 17h4v1h-4zM12 17h4v1h-4zM22 17h1v1h-1zM0 18h1v1h-1zM7 18h3v1h-3zM13 18h3v1h-3zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "folder_bootcamp": "M1 3h7v1h-7zM0 4h1v1h-1zM8 4h1v1h-1zM0 5h1v1h-1zM9 5h13v1h-13zM0 6h1v1h-1zM22 6h1v1h-1zM0 7h1v1h-1zM22 7h1v1h-1zM0 8h23v1h-23zM0 9h1v1h-1zM22 9h1v1h-1zM0 10h1v1h-1zM11 10h1v1h-1zM22 10h1v1h-1zM0 11h1v1h-1zM8 11h7v1h-7zM22 11h1v1h-1zM0 12h1v1h-1zM6 12h11v1h-11zM22 12h1v1h-1zM0 13h1v1h-1zM5 13h13v1h-13zM22 13h1v1h-1zM0 14h1v1h-1zM8 14h7v1h-7zM17 14h1v1h-1zM22 14h1v1h-1zM0 15h1v1h-1zM8 15h7v1h-7zM17 15h1v1h-1zM22 15h1v1h-1zM0 16h1v1h-1zM9 16h5v1h-5zM16 16h2v1h-2zM22 16h1v1h-1zM0 17h1v1h-1zM22 17h1v1h-1zM0 18h1v1h-1zM22 18h1v1h-1zM0 19h1v1h-1zM22 19h1v1h-1zM1 20h21v1h-21z", "plan_1": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM12 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h2v1h-2zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM12 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_2": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM11 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h3v1h-3zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_3": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h2v1h-2zM22 5h1v1h-1zM1 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM12 7h1v1h-1zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM11 9h2v1h-2zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "plan_4": "M8 2h9v1h-9zM5 3h3v1h-3zM17 3h3v1h-3zM3 4h2v1h-2zM20 4h2v1h-2zM2 5h1v1h-1zM11 5h1v1h-1zM13 5h1v1h-1zM22 5h1v1h-1zM1 6h1v1h-1zM11 6h1v1h-1zM13 6h1v1h-1zM23 6h1v1h-1zM1 7h1v1h-1zM11 7h3v1h-3zM23 7h1v1h-1zM1 8h1v1h-1zM13 8h1v1h-1zM23 8h1v1h-1zM2 9h1v1h-1zM13 9h1v1h-1zM22 9h1v1h-1zM3 10h2v1h-2zM20 10h2v1h-2zM5 11h3v1h-3zM17 11h3v1h-3zM8 12h9v1h-9zM3 14h3v1h-3zM2 15h1v1h-1zM6 15h1v1h-1zM3 16h3v1h-3zM2 18h2v1h-2zM2 19h2v1h-2z", "mail": "M1 5h22v1h-22zM1 6h2v1h-2zM21 6h2v1h-2zM1 7h1v1h-1zM3 7h1v1h-1zM20 7h1v1h-1zM22 7h1v1h-1zM1 8h1v1h-1zM4 8h1v1h-1zM19 8h1v1h-1zM22 8h1v1h-1zM1 9h1v1h-1zM5 9h1v1h-1zM18 9h1v1h-1zM22 9h1v1h-1zM1 10h1v1h-1zM6 10h1v1h-1zM17 10h1v1h-1zM22 10h1v1h-1zM1 11h1v1h-1zM7 11h1v1h-1zM16 11h1v1h-1zM22 11h1v1h-1zM1 12h1v1h-1zM8 12h1v1h-1zM15 12h1v1h-1zM22 12h1v1h-1zM1 13h1v1h-1zM9 13h1v1h-1zM14 13h1v1h-1zM22 13h1v1h-1zM1 14h1v1h-1zM10 14h4v1h-4zM22 14h1v1h-1zM1 15h1v1h-1zM22 15h1v1h-1zM1 16h1v1h-1zM22 16h1v1h-1zM1 17h1v1h-1zM22 17h1v1h-1zM1 18h22v1h-22z", "trash": "M9 3h6v1h-6zM9 4h1v1h-1zM14 4h1v1h-1zM2 5h20v1h-20zM2 6h1v1h-1zM21 6h1v1h-1zM2 7h20v1h-20zM3 8h1v1h-1zM20 8h1v1h-1zM3 9h1v1h-1zM6 9h1v1h-1zM11 9h1v1h-1zM16 9h1v1h-1zM20 9h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM16 10h1v1h-1zM20 10h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM11 11h1v1h-1zM16 11h1v1h-1zM20 11h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM11 12h1v1h-1zM16 12h1v1h-1zM20 12h1v1h-1zM3 13h1v1h-1zM6 13h1v1h-1zM11 13h1v1h-1zM16 13h1v1h-1zM20 13h1v1h-1zM3 14h1v1h-1zM6 14h1v1h-1zM11 14h1v1h-1zM16 14h1v1h-1zM20 14h1v1h-1zM3 15h1v1h-1zM6 15h1v1h-1zM11 15h1v1h-1zM16 15h1v1h-1zM20 15h1v1h-1zM3 16h1v1h-1zM6 16h1v1h-1zM11 16h1v1h-1zM16 16h1v1h-1zM20 16h1v1h-1zM3 17h1v1h-1zM6 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM20 17h1v1h-1zM3 18h1v1h-1zM20 18h1v1h-1zM4 19h16v1h-16z", "burst": "M16 0h1v1h-1zM16 1h1v1h-1zM15 2h1v1h-1zM17 2h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM15 4h1v1h-1zM18 4h1v1h-1zM5 5h1v1h-1zM14 5h1v1h-1zM18 5h1v1h-1zM27 5h2v1h-2zM5 6h3v1h-3zM14 6h1v1h-1zM19 6h1v1h-1zM25 6h3v1h-3zM6 7h1v1h-1zM8 7h2v1h-2zM14 7h1v1h-1zM19 7h1v1h-1zM23 7h2v1h-2zM27 7h1v1h-1zM6 8h1v1h-1zM10 8h2v1h-2zM13 8h1v1h-1zM20 8h3v1h-3zM26 8h1v1h-1zM7 9h1v1h-1zM12 9h2v1h-2zM20 9h1v1h-1zM26 9h1v1h-1zM7 10h1v1h-1zM25 10h1v1h-1zM8 11h1v1h-1zM25 11h1v1h-1zM8 12h1v1h-1zM24 12h1v1h-1zM8 13h2v1h-2zM24 13h2v1h-2zM6 14h2v1h-2zM26 14h2v1h-2zM4 15h2v1h-2zM28 15h3v1h-3zM2 16h2v1h-2zM31 16h2v1h-2zM0 17h2v1h-2zM30 17h2v1h-2zM2 18h3v1h-3zM28 18h2v1h-2zM5 19h3v1h-3zM26 19h2v1h-2zM8 20h2v1h-2zM24 20h2v1h-2zM9 21h1v1h-1zM25 21h1v1h-1zM8 22h1v1h-1zM25 22h1v1h-1zM8 23h1v1h-1zM26 23h1v1h-1zM7 24h1v1h-1zM13 24h1v1h-1zM20 24h2v1h-2zM26 24h1v1h-1zM7 25h1v1h-1zM11 25h3v1h-3zM19 25h1v1h-1zM22 25h2v1h-2zM27 25h1v1h-1zM6 26h1v1h-1zM9 26h2v1h-2zM14 26h1v1h-1zM19 26h1v1h-1zM24 26h2v1h-2zM27 26h1v1h-1zM6 27h3v1h-3zM14 27h1v1h-1zM18 27h1v1h-1zM26 27h3v1h-3zM5 28h2v1h-2zM14 28h1v1h-1zM18 28h1v1h-1zM28 28h1v1h-1zM15 29h1v1h-1zM17 29h1v1h-1zM15 30h1v1h-1zM17 30h1v1h-1zM16 31h1v1h-1zM16 32h1v1h-1z", "sparkle": "M7 0h1v1h-1zM7 1h1v1h-1zM7 2h1v1h-1zM7 3h2v1h-2zM6 4h1v1h-1zM8 4h1v1h-1zM6 5h1v1h-1zM8 5h1v1h-1zM3 6h4v1h-4zM8 6h3v1h-3zM0 7h4v1h-4zM11 7h4v1h-4zM4 8h3v1h-3zM8 8h4v1h-4zM6 9h1v1h-1zM8 9h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM6 11h2v1h-2zM7 12h1v1h-1zM7 13h1v1h-1zM7 14h1v1h-1z", "cursor_out": "M0 0h1v1h-1zM0 1h2v1h-2zM0 2h1v1h-1zM2 2h1v1h-1zM0 3h1v1h-1zM3 3h1v1h-1zM0 4h1v1h-1zM4 4h1v1h-1zM0 5h1v1h-1zM5 5h1v1h-1zM0 6h1v1h-1zM6 6h1v1h-1zM0 7h1v1h-1zM7 7h1v1h-1zM0 8h1v1h-1zM8 8h1v1h-1zM0 9h1v1h-1zM9 9h1v1h-1zM0 10h1v1h-1zM6 10h5v1h-5zM0 11h1v1h-1zM3 11h1v1h-1zM6 11h1v1h-1zM0 12h1v1h-1zM2 12h1v1h-1zM4 12h1v1h-1zM7 12h1v1h-1zM0 13h2v1h-2zM4 13h1v1h-1zM7 13h1v1h-1zM0 14h1v1h-1zM5 14h1v1h-1zM8 14h1v1h-1zM5 15h1v1h-1zM8 15h1v1h-1zM6 16h2v1h-2z", "cursor_in": "M1 2h1v1h-1zM1 3h2v1h-2zM1 4h3v1h-3zM1 5h4v1h-4zM1 6h5v1h-5zM1 7h6v1h-6zM1 8h7v1h-7zM1 9h8v1h-8zM1 10h5v1h-5zM1 11h2v1h-2zM4 11h2v1h-2zM1 12h1v1h-1zM5 12h2v1h-2zM5 13h2v1h-2zM6 14h2v1h-2zM6 15h2v1h-2z", "_sizes": {"burst": 34, "sparkle": 15, "cursor": [12, 17]}, "file": "M4 2h12v1h-12zM4 3h1v1h-1zM15 3h2v1h-2zM4 4h1v1h-1zM15 4h1v1h-1zM17 4h1v1h-1zM4 5h1v1h-1zM15 5h1v1h-1zM18 5h1v1h-1zM4 6h1v1h-1zM15 6h4v1h-4zM4 7h1v1h-1zM18 7h1v1h-1zM4 8h1v1h-1zM6 8h11v1h-11zM18 8h1v1h-1zM4 9h1v1h-1zM6 9h1v1h-1zM16 9h1v1h-1zM18 9h1v1h-1zM4 10h1v1h-1zM6 10h1v1h-1zM13 10h2v1h-2zM16 10h1v1h-1zM18 10h1v1h-1zM4 11h1v1h-1zM6 11h1v1h-1zM13 11h2v1h-2zM16 11h1v1h-1zM18 11h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM16 12h1v1h-1zM18 12h1v1h-1zM4 13h1v1h-1zM6 13h1v1h-1zM9 13h1v1h-1zM16 13h1v1h-1zM18 13h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h3v1h-3zM13 14h1v1h-1zM16 14h1v1h-1zM18 14h1v1h-1zM4 15h1v1h-1zM6 15h7v1h-7zM14 15h1v1h-1zM16 15h1v1h-1zM18 15h1v1h-1zM4 16h1v1h-1zM6 16h11v1h-11zM18 16h1v1h-1zM4 17h1v1h-1zM18 17h1v1h-1zM4 18h1v1h-1zM7 18h9v1h-9zM18 18h1v1h-1zM4 19h1v1h-1zM18 19h1v1h-1zM4 20h1v1h-1zM7 20h6v1h-6zM18 20h1v1h-1zM4 21h15v1h-15z", "hourglass": "M1 2h22v1h-22zM1 3h1v1h-1zM22 3h1v1h-1zM2 4h1v1h-1zM21 4h1v1h-1zM3 5h1v1h-1zM5 5h14v1h-14zM20 5h1v1h-1zM3 6h1v1h-1zM6 6h12v1h-12zM20 6h1v1h-1zM4 7h1v1h-1zM7 7h10v1h-10zM19 7h1v1h-1zM5 8h1v1h-1zM8 8h8v1h-8zM18 8h1v1h-1zM6 9h1v1h-1zM10 9h4v1h-4zM17 9h1v1h-1zM7 10h1v1h-1zM11 10h2v1h-2zM16 10h1v1h-1zM8 11h1v1h-1zM11 11h2v1h-2zM15 11h1v1h-1zM8 12h1v1h-1zM11 12h2v1h-2zM15 12h1v1h-1zM7 13h1v1h-1zM11 13h2v1h-2zM16 13h1v1h-1zM6 14h1v1h-1zM11 14h2v1h-2zM17 14h1v1h-1zM5 15h1v1h-1zM11 15h2v1h-2zM18 15h1v1h-1zM4 16h1v1h-1zM10 16h4v1h-4zM19 16h1v1h-1zM3 17h1v1h-1zM8 17h8v1h-8zM20 17h1v1h-1zM3 18h1v1h-1zM6 18h12v1h-12zM20 18h1v1h-1zM2 19h1v1h-1zM5 19h16v1h-16zM22 19h1v1h-1zM1 20h1v1h-1zM22 20h1v1h-1zM1 21h22v1h-22z"};
 const svg=(k,n=24)=>`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path d="${P[k]}"/></svg>`;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
 // sample data: replace with real projects later
 const mk=(pre,n)=>Array.from({length:n},(_,i)=>({t:`${pre} ${String(i+1).padStart(2,'0')}`,date:'2024.03 – 2024.06',role:'기획 · 디자인',tool:'Figma, Photoshop'}));
 const CATS=[
- {id:'school',name:'학교 작품 / 전시',dir:'학교 작품',items:mk('샘플 작품',4)},
- {id:'personal',name:'개인 프로젝트',dir:'개인 프로젝트',items:mk('샘플 프로젝트',3)},
- {id:'bootcamp',name:'부트캠프 프로젝트',dir:'부트캠프',items:mk('샘플 과제',5)},
- {id:'plan',name:'가상 기획',dir:'가상 기획',items:[1,2,3,4].map(n=>({t:`가상 기획 0${n}`,date:'기획안',role:'기획',tool:'샘플'}))}
+ {id:'school',name:'학교 작품 / 전시',dir:'학교 작품',items:[
+ {t:'JAMES: What I like is what I am',label:'JAMES',date:'2018 1학기',thumb:'assets/posts/james/o1.webp',
+  meta:[['시기','2018 1학기'],['형식','연속 사진, 조각'],['출력','투명 필름(A4)'],['전시','Case by Cabinet']],
+  kr:['쓰레기로 만든 인간 제임스는 "왜 인간을 쓰레기라고 부르는 걸까?"라는 생각에서 시작됐다. 처음에는 살면서 인간이 만들어내는 쓰레기처럼, 인간도 사회가 사용하고 있는, 결국 쓰레기가 될 소모품에 불과한 존재임을 표현하고 싶었으나 비슷한 시기에 시작된 \'나\'에 대한 고민이 작품에 담긴 이야기를 전혀 다른 방향으로 틀어버렸다. 나는 무엇일까? 일정 기간 동안 내가 소모한 물건들로 만들어 낸 쓰레기 인간 제임스가 질문에 대한 완전한 답변을 내놓을 수는 없지만, 그는 나의 일부분을 담고 있다. 암실에서의 기억, 언젠가부터 페트병으로 마시기 시작했던 물, 좋아하는 맥주, 학교 옥상, 조소과 앞뜰… 하나하나 내가 좋아하는 것들이 되고 곧, 내가 되었다.',
+      '캐비닛은 나의 일부분을 담은 사진을 전시하기에 좋은 공간이었다. 캐비닛은 공공장소에 설치된 사적인 공간이다. 모두의 발걸음이 닿는 곳, 나무판자로 둘러싸인 작고 은밀한 공간. 나를 보여주기 위해 가장 먼저 한 일은 캐비닛에 달린 문짝을 뜯어내는 것이었다. 옅은 조명이 투명한 필름에 인쇄된 제임스의 모습을 캐비닛 밖으로 퍼트렸다. 캐비닛에서 뻗어나온 빛은 햇빛에 그대로 녹아든다. 나 또한, 있는 그대로 세상에 녹아들길 바라는 마음이었다. 세상이 내가 좋아하는 것들을, 또 나를 꺼트리지 않고 받아들이기를.'],
+  en:['James, who is made with trashes, started from a question. "Why do people call someone as trash?" Originally, I want to express that as trashes are abandoned by human beings, we, all human beings will be abandoned by society if we become useless. However, at that time I started to ask "What am I", and changed the topic of this work. Though James the trash man, he isn\'t the answer to the question about myself, but he has a fragment of it. Indeed, I used the stuff that I really consumed to make him and take his portraits. The memory in the darkroom, the beer that I often drink, the rooftop… Each of them became what I like and soon, became what I am.',
+      'The cabinet was a proper place to exhibit photographs of myself. I think it is a private place in public. So the first thing I did was getting rid of the door of my cabinet. The small light spread James printed on transparent films. Soon that light melted down to sunlight. I also want to melt down to the world as I am. I hope the world embraces me regardless of what I like and what I am.'],
+  gallery:[{imgs:['assets/posts/james/o1.webp','assets/posts/james/o2.webp','assets/posts/james/03.webp','assets/posts/james/04.webp']}]},
+ {t:'( ) Book',label:'( ) Book',date:'',thumb:'assets/posts/book/o1.webp',
+  meta:[['형식','책 오브제'],['재료','김, 투명종이'],['출품','BOOKED: Hong Kong Art Book Fair, Tai Kwun Contemporary (홍콩)']],
+  kr:['전자책이 종이책을 대신하는 시대가 왔다. 만약 전자책이 종이책의 자리를 차지한다면, 종이책이 변하지 못할 이유는 무엇인가. 김과 투명종이. 종이책은 "책이라면 이래야 한다"는 규칙을 깨고 상상하지 못했던 모양으로 변화한다.',
+      '내용은 더욱 책 답지 못하다. 아예 아무런 내용을 담고 있지 않으면서 자신이 책이라고 주장하는 김과 텍스트가 이야기하는 바와 전달되는 바가 전혀 다른 책은 독자로 하여금 여러가지 틀을 의심하거나 깨는 계기로 작용할 것이다. 누가 책의 형태와 내용을 정했으며, 또 누가 색이나 사물의 용도를 정했는가. 답이 뭐든, 우리는 그 \'누구\'의 속박을 받을 필요가 없다. 우리가 어떻게 생각하고 느끼는지가 중요한 것이다.'],
+  en:['E-books replace paper books nowadays. If it is true, why cannot paper books change? The dried laver (I will call it Kim from now on) and the transparent paper. Paper books break the "book should be like this" rule and change into an unimaginable shape.',
+      'The contents are less like normal books. The Kim claims to be a book without any content at all and a book in which the text is completely different from the meaning will serve as an opportunity for the reader to doubt or break various frameworks. Who decided the form and content of the book, and who set the name of the color or the purpose of the object? Whatever the answer is, we don\'t have to be bound by that \'who\'. What matters is how we think and feel.'],
+  gallery:[{imgs:['assets/posts/book/o1.webp','assets/posts/book/o2.webp','assets/posts/book/01.webp','assets/posts/book/02.webp','assets/posts/book/04.webp','assets/posts/book/05.webp','assets/posts/book/06.webp']}]},
+ {t:'Quarantined Collage',label:'Quarantined Collage',date:'',thumb:'assets/posts/quarantined/01.webp',
+  meta:[['형식','콜라주, 설치']],
+  kr:['말과 개념은 상황에 따라 의미를 달리 한다. 팬데믹 상황이 인간 사회에서 많은 것을 빼앗은 만큼, 인류는 이전과 다른 방식으로 세상을 이해하기 시작했다. \'언택트\'로 시작한 사고의 전환이 인간과 인간의 접촉을 기반으로 형성되었던 개념과 언어의 뿌리를 흔들기 시작한 것이다. \'세계\', \'경험\', \'정의\', \'사회\', \'소유\'… 모든 것이 이전과는 다른 의미를 가진다.',
+      '라즐로 모홀리-나기의 콜라쥬와 낸 골딘의 색감에 영감을 받은 이 작품은 종전의 예술을 코로나19 이후의 상황과 병치하여 인간의 삶이 어떻게 변화하였으며 이러한 변화가 의미 체계에 어떤 변화를 가져왔는지 직관적으로 묘사한다. 한 화면에 놓인 두 장면. 과거와 현재, 또는 \'저기\'와 \'여기\'. 이들의 불협화음은 집단과 개인, 공적 공간과 사적 공간, 외면과 내면의 간극을 드러내는 동시에 텍스트와 색면 같은 그래픽적 요소와 만나 지리멸렬하고 어색한 느낌을 자아낸다.',
+      '죽어가는 것과 그 위를 덮는 새로운 것, 우리는 과연 어떤 것에 동하고, 또 어떤 것에 공감할까? 작품은 묻는다. 당신은 어디에 있는가?'],
+  en:['Words and concepts have different meanings depending on the situation. As much as the Pandemic situation has taken away from human society, mankind has begun to understand the world in a different way than before. The transition of thinking, which began with "untact," began to shake the roots of concepts and languages that were formed based on human-human contact. World, Experience, Justice, Society, Possession… Everything has a different meaning than before.',
+      'Inspired by Lazlo Moholy-Nagy\'s collage and the color of Nan Goldin, the work intuitively depicts how human life has changed and how these changes have changed the semantic system in combination with previous art Covid-19. Two scenes on the same screen. Past and present, or \'there\' and \'here\'. Their dissonance reveals the gaps between groups and individuals, public and private spaces, exterior and inner, and create scrappiness and awkwardness meeting graphic elements such as text and color. The dyings and the new things that cover it. What do we agree on and what do we sympathize with? The work asks. Where are you?'],
+  gallery:[{h:'콜라주',imgs:Array.from({length:10},(_,i)=>`assets/posts/quarantined/${String(i+1).padStart(2,'0')}.webp`).slice(0,6)},{h:'설치',imgs:['assets/posts/quarantined/o1.webp','assets/posts/quarantined/o2.webp','assets/posts/quarantined/07.webp','assets/posts/quarantined/08.webp']}]},
+ {t:'Well, I don\'t think SO',label:'Well, I don\'t think SO',date:'',thumb:null,cw:'성인용품이 등장하는 사진 작업이에요. 버튼을 누르면 이미지가 보여요.',
+  meta:[['형식','사진']],kr:[],
+  en:['The main subject, crystal-like sex toy for women, is so cute. Maybe, you don\'t know it\'s a sex toy at first glance. I think this is a good means for describing the relationship between society and women\'s sexuality. Why should this sex toy be so pretty? Because women like pretty things? To me, the shape of this sex toy is thought as a suppression to women. So, I decided to wrap the sexuality of women in a cute, harmless atmosphere, just as society wants, but at the same time reveal the sex toys plainly.',
+      'Charges against the frame "harmless" (it can be replaced with \'pure\' or \'feminine\') which forces women to be and releases women\'s sexuality. The atmosphere of being over-cute with the main subject, Sex toy for Women, reveals the two themes both straightforwardly and paradoxically at the same time.'],
+  gallery:[{imgs:['assets/posts/well/o1.webp','assets/posts/well/o2.webp',...Array.from({length:5},(_,i)=>`assets/posts/well/${String(i+1).padStart(2,'0')}.webp`)]}]},
+ {t:'Spectrum',label:'Spectrum',date:'',thumb:'assets/posts/spectrum/o1.webp',
+  meta:[['형식','사진, 전시']],
+  kr:['빛은 하나의 파장이다. 우리는 어떤 파장을 가지고 있으며 어떤 모양과 색으로 빛나는가? <스펙트럼>은 그대로의 형태와 색에 관한 의문으로부터 시작되었다. 사진은 우리가 가진 빛을 어디까지 담아낼 수 있을까? 렌즈로부터 이어지는 가상세계는 우리에게 어떠한 색과 모양을 부여할 수 있는가? <스펙트럼>이라는 제목으로 엮인 사진들은 명확하지 않은 형태의 피사체, 형태를 규정할 수 없는 자연물, 그리고 인공적인 색 레이어들로 구성되었다. 사진이 초대하는 가상세계의 사람, 바다, 빛은 어떤 색을 띠고 있을까?'],
+  en:['Light is a wavelength. What wavelengths do we have and what shapes and colors do we shine in? "Spectrum" began with a question about shape and color, as it is. How far can photography capture the light our bodies reflect? What color and shape can the virtual world from the lens give us? The photos in "Spectrum" consisted of unclear forms and color layers. What color does the person, sea, and light in the virtual world invited by the photograph have?'],
+  gallery:[{imgs:['assets/posts/spectrum/o1.webp','assets/posts/spectrum/o2.webp',...Array.from({length:9},(_,i)=>`assets/posts/spectrum/${String(i+1).padStart(2,'0')}.webp`)]}]},
+ {t:'그 밖의 작업',label:'그 밖의 작업',date:'',thumb:'assets/posts/others/fashion2.webp',
+  meta:[['구성','패션 화보, 농촌 기록 사진']],kr:[],en:[],
+  gallery:[{h:'패션 화보',imgs:['fashion1','fashion2','fashion3','fashion4'].map(n=>`assets/posts/others/${n}.webp`)},
+           {h:'농촌 기록',imgs:['farm1','farm2','farm3','farm4','farm5'].map(n=>`assets/posts/others/${n}.webp`)}]}
+]},
+ {id:'personal',name:'개인 프로젝트',dir:'개인 프로젝트',items:[
+ {t:'센시엄',label:'센시엄',ongoing:true,sub:'시각장애인 관람객을 위한 예술 작품 번역 서비스',date:'2026.12 – 진행 중',thumb:null,
+  meta:[['기간','2026.12 – 진행 중'],['역할','PM, 작품 분석, 도메인 데이터, 기획'],['팀','2인 · 배하은(PM·작품 분석·도메인 데이터·기획), 조윤서(AX·DB·개발)'],['상태','DB 구축 중 · 프로토타입 생성 중']],
+  kr:[],en:[],gallery:[],
+  secs:[
+   ['문제의식','부조, 로봇, 점자. 지금 전시장의 배리어프리 장치들은 작품 정보를 옮기는 도구에 가깝다. 점자로 작품을 만나는 건 작품을 느끼기보다 책을 읽는 경험과 비슷하고, 단색이나 색면처럼 형태가 단순한 작품은 부조로 만들기도 어렵다.'],
+   ['','시각 자극을 청각으로 옮길 수 있다면, 색과 리듬을 소리로 다시 그릴 수 있다면, 캡션이나 도슨트로 환원되지 않는 다른 감상이 열릴 수 있지 않을까. 센시엄은 이 질문에서 시작했다.'],
+   ['지금','지금은 조윤서와 둘이 서비스로 만들고 있다. 나는 PM을 맡아 작품 분석과 기획을 하고 있다. 현재 DB를 구축하면서 프로토타입을 만들고 있고, 같은 방식을 다른 분야에도 써 볼 생각이다.']
+  ]}
+]},
+ {id:'bootcamp',name:'부트캠프 프로젝트',dir:'부트캠프',items:[{
+   t:'MONO TAG',sub:'아무렇게나 찍어도, 한 권의 책처럼',date:'2026.12.14 – 12.18',role:'프로젝트 총괄 · 개발구현 팀장 (PM)',team:'팀 모노모노 · 5인',tool:'Photoshop, Illustrator, Claude, ChatGPT, Notion',
+   thumb:'assets/posts/monotag/01.webp',slides:Array.from({length:19},(_,i)=>`assets/posts/monotag/${String(i+1).padStart(2,'0')}.webp`),
+   intro:['물건 사진을 같은 톤으로 정리하고, 모은 사진을 한 권의 진(PDF)으로 엮는 컬렉션 아카이브 서비스. 5인 팀으로 기획부터 MVP 배포, 4일간의 마케팅 실행까지 진행했다.',
+          '기획서 작성, 랜딩페이지·시모델 구현과 12/14 배포, 릴스 A/B 설계와 채널 운영을 맡았다. 수요조사 46건의 통계 분석과 검정 방법론(순위상관, 피셔 정확검정, 순열검정, 부트스트랩 신뢰구간)도 직접 설계했다.'],
+   stats:[['46','DB 확보','목표 30 · 153%'],['3,247','게시물 노출','목표 3,000 · 108%'],['95','랜딩페이지 접속','목표 150 · 63%'],['46','수요조사 응답','목표 45 · 102%'],['73.9%','이용 의향 4점 이상','목표 60%']],
+   links:[['MVP 보기','https://hxaxn.github.io/mono_tag'],['발표 자료','https://hxaxn.github.io/mono_tag-presentation']]
+ }]},
+ {id:'plan',name:'가상 기획',dir:'가상 기획',items:[]}
 ];
 const CAT=Object.fromEntries(CATS.map(c=>[c.id,c]));
 
@@ -229,7 +320,8 @@ function openFolder(cid,btn){
   document.getElementById('exT').textContent=c.name;
   document.getElementById('exA').textContent=`C:\\내 문서\\포트폴리오\\${c.dir}`;
   document.getElementById('exN').textContent=`${c.items.length}개 항목`;
-  document.getElementById('exG').innerHTML=c.items.map((it,i)=>`<button class="fi" data-i="${i}">${svg('file')}<span>${esc(it.t)}</span></button>`).join('');
+  document.getElementById('exS').textContent=c.items.every(x=>x.slides||x.gallery)?'':'샘플 항목';
+  document.getElementById('exG').innerHTML=c.items.map((it,i)=>`<button class="fi" data-i="${i}">${svg('file')}<span>${esc(it.label||it.t)}${it.ongoing?'<br><small class="ogs">진행 중</small>':''}</span></button>`).join('');
   ex.classList.remove('on'); void ex.offsetWidth; ex.classList.add('on');
   box.querySelectorAll('.ic.sel').forEach(o=>o.classList.remove('sel'));
   btn&&btn.classList.add('sel');
@@ -237,6 +329,14 @@ function openFolder(cid,btn){
 }
 function closeFolder(){ex.classList.remove('on');exCat=null;box.querySelectorAll('.ic.sel').forEach(o=>o.classList.remove('sel'));setNow()}
 document.getElementById('exX').addEventListener('click',closeFolder);
+const wt=document.getElementById('wt'); let wtT=0, waiting=false;
+document.getElementById('hgP').setAttribute('d',P.hourglass);
+function showWait(){
+  wt.classList.remove('on'); void wt.offsetWidth; wt.classList.add('on'); waiting=true; syncCur();
+  clearTimeout(wtT); wtT=setTimeout(hideWait,2400);
+}
+function hideWait(){wt.classList.remove('on');waiting=false;syncCur()}
+wt.addEventListener('click',hideWait);
 document.getElementById('exG').addEventListener('click',e=>{
   const f=e.target.closest('.fi'); if(f) openBrowser({c:exCat,i:+f.dataset.i});
 });
@@ -249,8 +349,8 @@ box.querySelectorAll('.ic').forEach(b=>{
   b.addEventListener('click',()=>{
     const act=byId[b.dataset.id][6]; hide();
     if(act==='trash'){b.classList.remove('wob'); void b.offsetWidth; b.classList.add('wob'); return}
-    if(act.startsWith('f:')){const cid=act.slice(2); exCat===cid?closeFolder():openFolder(cid,b); return}
-    if(act.startsWith('p:')){const [,c,i]=act.split(':'); openBrowser({c,i:+i}); return}
+    if(act.startsWith('f:')){const cid=act.slice(2); if(!CAT[cid].items.length){showWait();return} exCat===cid?closeFolder():openFolder(cid,b); return}
+    if(act.startsWith('p:')){const [,c,i]=act.split(':'); if(!CAT[c].items[+i]){showWait();return} openBrowser({c,i:+i}); return}
   });
   b.addEventListener('animationend',()=>b.classList.remove('wob'));
 });
@@ -262,16 +362,51 @@ function urlOf(v){return v.i==null?`http://portfolio/${v.c}/`:`http://portfolio/
 function render(){
   const v=hist[hi], c=CAT[v.c];
   document.getElementById('bUrl').textContent=urlOf(v);
+  const isReal=x=>!!(x.slides||x.gallery); const real=v.i==null?c.items.every(isReal):isReal(c.items[v.i]);
+  document.getElementById('bSmp').textContent=real?'':'샘플 내용';
   document.getElementById('bBack').disabled=hi<=0;
   document.getElementById('bFwd').disabled=hi>=hist.length-1;
-  document.getElementById('bCats').innerHTML=CATS.map(k=>`<li><button data-c="${k.id}" class="${k.id===v.c?'on':''}">${esc(k.name)}<em>(${k.items.length})</em></button></li>`).join('');
+  document.getElementById('bCats').innerHTML=CATS.map(k=>`<li><button data-c="${k.id}" class="${k.id===v.c?'on':''}">${esc(k.name)}${k.items.length?`<em>(${k.items.length})</em>`:''}</button></li>`).join('');
+  if(v.i==null&&!c.items.length){
+    document.getElementById('bwT').textContent=`${c.name} - 포트폴리오`;
+    main.innerHTML=`<div class="bload"><svg class="hg" viewBox="0 0 24 24" shape-rendering="crispEdges"><path d="${P.hourglass}"/></svg><span>로딩 중...</span></div>`;
+    main.scrollTop=0; setNow(); return;
+  }
   if(v.i==null){
     document.getElementById('bwT').textContent=`${c.name} - 포트폴리오`;
     main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)}</div><h1>${esc(c.name)}</h1>
-      <div class="ls">${c.items.map((it,i)=>`<button class="cd" data-i="${i}"><div class="ph">이미지</div>${esc(it.t)}<small>${esc(it.date)}</small></button>`).join('')}</div>`;
+      <div class="ls">${c.items.map((it,i)=>`<button class="cd" data-i="${i}">${it.thumb?`<img class="th" src="${it.thumb}" alt="">`:`<div class="ph" style="aspect-ratio:16/9">${it.cw?'열람 주의':it.ongoing?'진행 중':'이미지'}</div>`}${esc(it.t)}<small>${esc(it.date)}</small></button>`).join('')}</div>`;
   }else{
     const it=c.items[v.i], pv=c.items[v.i-1], nx=c.items[v.i+1];
     document.getElementById('bwT').textContent=`${it.t} - 포트폴리오`;
+    const pn=`<div class="pn">${pv?`<button class="nb" data-i="${v.i-1}">◀ ${esc(pv.t)}</button>`:'<span></span>'}${nx?`<button class="nb" data-i="${v.i+1}">${esc(nx.t)} ▶</button>`:'<span></span>'}</div>`;
+    if(it.gallery){
+      main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)} › ${esc(it.label||it.t)}</div><h1>${esc(it.t)}${it.ongoing?' <span class="og">진행 중</span>':''}</h1>${it.sub?`<p class="sub">${esc(it.sub)}</p>`:''}
+        <div class="mt">${it.meta.map(([k,v])=>`<span>${esc(k)} · ${esc(v)}</span>`).join('')}</div>
+        ${it.kr.length?it.kr.map(p=>`<p>${esc(p)}</p>`).join(''):it.en.map(p=>`<p>${esc(p)}</p>`).join('')}
+        ${it.kr.length&&it.en.length?`<details class="en"><summary>English</summary>${it.en.map(p=>`<p>${esc(p)}</p>`).join('')}</details>`:''}
+        ${(it.secs||[]).map(([h,p,src])=>`${h?`<h2 class="gh">${esc(h)}</h2>`:''}<p>${esc(p)}</p>${src?`<p class="src"><a href="${src[1]}" target="_blank" rel="noopener">${esc(src[0])} ↗</a></p>`:''}`).join('')}
+        ${it.cw?`<div class="cw"><p>${esc(it.cw)}</p><button class="nb" id="cwB">이미지 보기</button></div>`:''}
+        <div id="gw"${it.cw?' hidden':''}>${it.gallery.map(g=>`${g.h?`<h2 class="gh">${esc(g.h)}</h2>`:''}<div class="gal">${g.imgs.map(u=>`<button class="gi" data-src="${u}"><img src="${u}" alt="${esc(it.t)}" loading="lazy"></button>`).join('')}</div>`).join('')}</div>
+        ${pn}`;
+      if(it.cw) document.getElementById('cwB').onclick=e=>{e.currentTarget.parentElement.remove();document.getElementById('gw').hidden=false};
+      main.scrollTop=0; setNow(); return;
+    }
+    if(it.slides){
+      main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)} › ${esc(it.t)}</div><h1>${esc(it.t)}</h1><p class="sub">${esc(it.sub)}</p>
+        <div class="mt"><span>기간 · ${esc(it.date)}</span><span>역할 · ${esc(it.role)}</span><span>${esc(it.team)}</span><span>도구 · ${esc(it.tool)}</span></div>
+        ${it.intro.map(p=>`<p>${esc(p)}</p>`).join('')}
+        <div class="stt">${it.stats.map(([n,l,g])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span><small>${esc(g)}</small></div>`).join('')}</div>
+        <div class="sv"><img id="svI" alt=""><div class="svb"><button class="nb" id="svP" aria-label="이전 장">◀</button><span id="svN"></span><button class="nb" id="svX" aria-label="다음 장">▶</button></div></div>
+        <div class="lk">${it.links.map(([l,u])=>`<a class="nb" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>${pn}`;
+      let k=0; const img=document.getElementById('svI'), num=document.getElementById('svN');
+      const show=()=>{img.src=it.slides[k]; img.alt=`${it.t} ${k+1}장`; num.textContent=`${k+1} / ${it.slides.length}`};
+      document.getElementById('svP').onclick=()=>{k=(k-1+it.slides.length)%it.slides.length;show()};
+      document.getElementById('svX').onclick=()=>{k=(k+1)%it.slides.length;show()};
+      img.onclick=()=>{k=(k+1)%it.slides.length;show()};
+      show(); it.slides.forEach(u=>{const im=new Image();im.src=u});
+      main.scrollTop=0; setNow(); return;
+    }
     main.innerHTML=`<div class="bc">포트폴리오 › ${esc(c.name)} › ${esc(it.t)}</div><h1>${esc(it.t)}</h1>
       <div class="mt"><span>기간 · ${esc(it.date)}</span><span>역할 · ${esc(it.role)}</span><span>도구 · ${esc(it.tool)}</span></div>
       <div class="ph g1">대표 이미지</div>
@@ -300,14 +435,17 @@ document.getElementById('bBack').addEventListener('click',()=>{if(hi>0){hi--;ren
 document.getElementById('bFwd').addEventListener('click',()=>{if(hi<hist.length-1){hi++;render()}});
 document.getElementById('bHome').addEventListener('click',()=>go({c:hist[hi].c,i:null}));
 document.getElementById('bCats').addEventListener('click',e=>{const b=e.target.closest('button');if(b)go({c:b.dataset.c,i:null})});
-main.addEventListener('click',e=>{const b=e.target.closest('[data-i]');if(b)go({c:hist[hi].c,i:+b.dataset.i})});
+main.addEventListener('click',e=>{
+  const g=e.target.closest('.gi'); if(g){document.getElementById('lbI').src=g.dataset.src;document.getElementById('lb').hidden=false;return}
+  const b=e.target.closest('[data-i]');if(b)go({c:hist[hi].c,i:+b.dataset.i})});
+const lb=document.getElementById('lb'); lb.addEventListener('click',()=>lb.hidden=true);
 bw.querySelectorAll('.tb .xb').forEach(b=>b.addEventListener('click',e=>{
   e.stopPropagation();
   const a=b.dataset.a;
   if(a==='max') bw.classList.toggle('max'); else closeBrowser();
 }));
 ov.addEventListener('click',e=>{if(e.target===ov) closeBrowser()});
-addEventListener('keydown',e=>{if(e.key==='Escape'){if(ov.classList.contains('on'))closeBrowser();else if(exCat)closeFolder()}});
+addEventListener('keydown',e=>{if(e.key==='Escape'){if(!lb.hidden){lb.hidden=true;return}if(ov.classList.contains('on'))closeBrowser();else if(exCat)closeFolder()}});
 // drag by title bar
 const tb=document.getElementById('bwTb'); let drag=null;
 tb.addEventListener('pointerdown',e=>{
@@ -337,16 +475,19 @@ const cur=document.getElementById('cur');
 cur.querySelector('.ci').setAttribute('d',P.cursor_in);
 cur.querySelector('.co').setAttribute('d',P.cursor_out);
 const HOLE={x:279,y:175,w:749,h:481};
+const curW=document.getElementById('curW'); document.getElementById('curWP').setAttribute('d',P.hourglass);
+let inside=false, cx=0, cy=0;
+function syncCur(){cur.style.display=inside&&!waiting?'block':'none';curW.style.display=inside&&waiting?'block':'none'}
 stage.addEventListener('pointermove',e=>{
   if(e.pointerType==='touch') return;
   const r=stage.getBoundingClientRect(), z=r.width/1312;
   const x=(e.clientX-r.left)/z, y=(e.clientY-r.top)/z;
-  const inside=x>=HOLE.x&&x<=HOLE.x+HOLE.w&&y>=HOLE.y&&y<=HOLE.y+HOLE.h;
+  inside=x>=HOLE.x&&x<=HOLE.x+HOLE.w&&y>=HOLE.y&&y<=HOLE.y+HOLE.h;
   stage.classList.toggle('cur',inside);
-  cur.style.display=inside?'block':'none';
-  if(inside) cur.style.left=(x-HOLE.x)+'px', cur.style.top=(y-HOLE.y)+'px';
+  if(inside){cur.style.left=curW.style.left=(x-HOLE.x)+'px'; cur.style.top=curW.style.top=(y-HOLE.y)+'px'}
+  syncCur();
 });
-stage.addEventListener('pointerleave',()=>{stage.classList.remove('cur');cur.style.display='none'});
+stage.addEventListener('pointerleave',()=>{stage.classList.remove('cur');inside=false;syncCur()});
 stage.addEventListener('pointerdown',()=>cur.classList.add('down'));
 addEventListener('pointerup',()=>cur.classList.remove('down'));
 }
