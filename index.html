@@ -149,6 +149,10 @@ body{margin:0;min-height:100dvh;background:var(--bg);display:flex;flex-direction
 .svb{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 8px;border-top:2px solid var(--ink);background:var(--lime);font-size:14px}
 .lk{display:flex;flex-wrap:wrap;gap:8px}.lk a{display:inline-flex;align-items:center;text-decoration:none}
 .cd .th{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border:2px solid var(--ink)}
+.rp{margin:0 0 14px;border:2px solid var(--ink);background:#fff}
+.rp summary{cursor:pointer;padding:8px 12px;background:var(--lime);font-size:15px;list-style:none}.rp summary::-webkit-details-marker{display:none}
+.rp summary::before{content:'▶ ';font-size:11px}.rp[open] summary::before{content:'▼ '}.rp[open] summary{border-bottom:2px solid var(--ink)}
+.rp img{display:block;width:100%;height:auto;border-bottom:1px solid #d6e4b8}.rp img:last-child{border-bottom:0}
 .en{margin:0 0 18px;border:2px dashed var(--ink);padding:8px 12px;background:#fff}
 .en summary{cursor:pointer;font-size:14px}.en p{font-size:14px;line-height:1.7;color:#4c6a1e;margin:10px 0 0}
 .cw{display:flex;flex-wrap:wrap;align-items:center;gap:12px;justify-content:space-between;padding:14px 16px;border:2px solid var(--ink);background:var(--lime);margin:8px 0 0}.cw p{margin:0;font-size:15px}
@@ -266,6 +270,7 @@ const CATS=[
  {id:'bootcamp',name:'부트캠프 프로젝트',dir:'부트캠프',items:[{
    t:'MONO TAG',sub:'아무렇게나 찍어도, 한 권의 책처럼',date:'2026.12.14 – 12.18',role:'프로젝트 총괄 · 개발구현 팀장 (PM)',team:'팀 모노모노 · 5인',tool:'Photoshop, Illustrator, Claude, ChatGPT, Notion',
    thumb:'assets/posts/monotag/01.webp',slides:Array.from({length:19},(_,i)=>`assets/posts/monotag/${String(i+1).padStart(2,'0')}.webp`),
+   report:Array.from({length:16},(_,i)=>`assets/posts/monotag/report/${String(i+1).padStart(2,'0')}.webp`),
    intro:['물건 사진을 같은 톤으로 정리하고, 모은 사진을 한 권의 진(PDF)으로 엮는 컬렉션 아카이브 서비스. 5인 팀으로 기획부터 MVP 배포, 4일간의 마케팅 실행까지 진행했다.',
           '기획서 작성, 랜딩페이지·시모델 구현과 12/14 배포, 릴스 A/B 설계와 채널 운영을 맡았다. 수요조사 46건의 통계 분석과 검정 방법론(순위상관, 피셔 정확검정, 순열검정, 부트스트랩 신뢰구간)도 직접 설계했다.'],
    stats:[['46','DB 확보','목표 30 · 153%'],['3,247','게시물 노출','목표 3,000 · 108%'],['95','랜딩페이지 접속','목표 150 · 63%'],['46','수요조사 응답','목표 45 · 102%'],['73.9%','이용 의향 4점 이상','목표 60%']],
@@ -398,6 +403,7 @@ function render(){
         ${it.intro.map(p=>`<p>${esc(p)}</p>`).join('')}
         <div class="stt">${it.stats.map(([n,l,g])=>`<div><b>${esc(n)}</b><span>${esc(l)}</span><small>${esc(g)}</small></div>`).join('')}</div>
         <div class="sv"><img id="svI" alt=""><div class="svb"><button class="nb" id="svP" aria-label="이전 장">◀</button><span id="svN"></span><button class="nb" id="svX" aria-label="다음 장">▶</button></div></div>
+        ${it.report?`<details class="rp"><summary>프로젝트 보고서 · ${it.report.length}쪽</summary>${it.report.map((u,j)=>`<img src="${u}" alt="${esc(it.t)} 보고서 ${j+1}쪽" loading="lazy">`).join('')}</details>`:''}
         <div class="lk">${it.links.map(([l,u])=>`<a class="nb" href="${u}" target="_blank" rel="noopener">${esc(l)} ↗</a>`).join('')}</div>${pn}`;
       let k=0; const img=document.getElementById('svI'), num=document.getElementById('svN');
       const show=()=>{img.src=it.slides[k]; img.alt=`${it.t} ${k+1}장`; num.textContent=`${k+1} / ${it.slides.length}`};
